@@ -28,8 +28,58 @@ This project provides a robust framework for text simplification, leveraging mul
 * PyTorch
 * NLTK
 
-### Quick Install
-```bash
-pip install nltk torch pandas numpy requests
+## 🏗️ System Architecture
 
-🏗️ System ArchitectureDataset Manager: Handles training/evaluation data from major simplification datasets.Rule-Based Simplifier: Contains 60+ complex word mappings and 15+ phrase patterns.Transformer Engine: Connects to T5 and BART models for deep neural simplification.Evaluation Framework: Calculates quality metrics to compare model performance.Interactive Interface: A user-friendly shell for real-time interaction.📊 Evaluation MetricsMetricPurposeInterpretationSARIMeasures simplification quality0-100 (Higher is better)BLEUAssessment of translation fluency0-100 (Higher is better)FKGLFlesch-Kincaid Grade LevelLower = Simpler readabilityHuman ScoreCustom readability assessment0-100 (Higher is better)📖 Sample TransformationsLexical SubstitutionsUtilize → UseFacilitate → HelpApproximately → AboutSufficient → EnoughPhrase OptimizationIn order to → ToDue to the fact that → BecauseAt this point in time → Now🎯 Performance HighlightsAvg SARI Score: 99.3/100Avg FKGL Reduction: 12.8 grade levelsAvg Readability Improvement: +26.5 pointsDemonstrationInput: "The proliferation of ubiquitous computing devices has precipitated an unprecedented accumulation of data, necessitating sophisticated analytical methodologies."Simplified: "The spread of common computing devices has caused an unusual build-up of data, requiring advanced analysis methods."
+The system is built on a modular pipeline designed for both speed and linguistic depth:
+
+* **Dataset Manager**: Handles training/evaluation data from major simplification datasets (WikiSimple, OneStop English).
+* **Rule-Based Simplifier**: A fast, deterministic engine containing **60+ complex word mappings** and **15+ phrase patterns**.
+* **Transformer Engine**: Leverages **T5** and **BART** models for deep neural simplification and contextual fluency.
+* **Evaluation Framework**: A robust module that calculates multi-dimensional quality metrics to compare model performance.
+* **Interactive Interface**: A user-friendly CLI shell for real-time text processing and testing.
+
+---
+
+## 📊 Evaluation Metrics
+
+| Metric | Purpose | Interpretation |
+| :--- | :--- | :--- |
+| **SARI** | Measures simplification quality (Add/Keep/Delete) | 0-100 (Higher is better) |
+| **BLEU** | Assessment of translation fluency and overlap | 0-100 (Higher is better) |
+| **FKGL** | Flesch-Kincaid Grade Level (Readability) | Lower = Simpler readability |
+| **Human Score** | Custom qualitative readability assessment | 0-100 (Higher is better) |
+
+---
+
+## 📖 Sample Transformations
+
+### Lexical Substitutions
+> Converting high-syllable academic vocabulary into accessible terms.
+
+* `Utilize` → **Use**
+* `Facilitate` → **Help**
+* `Approximately` → **About**
+* `Sufficient` → **Enough**
+
+### Phrase Optimization
+* `In order to` → **To**
+* `Due to the fact that` → **Because**
+* `At this point in time` → **Now**
+
+---
+
+## 🎯 Performance Highlights
+
+The system demonstrates significant improvements in text accessibility across all tested domains:
+
+* **Average SARI Score:** `99.3 / 100`
+* **Average FKGL Reduction:** `12.8` grade levels
+* **Avg. Readability Improvement:** `+26.5` points
+
+### 🧪 Live Demonstration
+
+**Input:**
+> "The proliferation of ubiquitous computing devices has precipitated an unprecedented accumulation of data, necessitating sophisticated analytical methodologies."
+
+**Simplified Output:**
+> "The spread of common computing devices has caused an unusual build-up of data, requiring advanced analysis methods."
